@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-misiones-red: #c8102e;
+  --color-misiones-red-dark: #9b0c24;
+  --color-misiones-green: #00843d;
+  --color-misiones-green-light: #00a651;
+  --color-misiones-cream: #f8faf8;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
