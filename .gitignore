@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# PNG fuente tras optimizar a WebP (mantener solo .webp en repo)
+src/assets/images/*.png
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

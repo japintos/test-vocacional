@@ -1,11 +1,7 @@
 import { motion } from 'framer-motion'
-import {
-  GitBranch,
-  Compass,
-  Building2,
-  type LucideIcon,
-} from 'lucide-react'
+import { Check, GitBranch, Compass, Building2, type LucideIcon } from 'lucide-react'
 import type { SituationalQuestion } from '../types'
+import { SectionImage } from './SectionImage'
 
 const iconMap: Record<string, LucideIcon> = {
   GitBranch,
@@ -27,60 +23,70 @@ export function SituationalCard({
   const Icon = iconMap[question.icon] ?? GitBranch
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 40 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -40 }}
-      transition={{ duration: 0.35 }}
-      className="w-full max-w-2xl rounded-3xl border border-gray-100 bg-white p-6 shadow-xl shadow-gray-200/60 sm:p-8"
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="card-elevated card-accent-top card-accent-purple w-full max-w-2xl overflow-hidden"
     >
-      <div className="mb-6 flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-misiones-red/15 to-misiones-green/15">
-          <Icon className="h-7 w-7 text-misiones-red" />
+      <SectionImage
+        imageKey="escenario"
+        variant="card"
+        className="rounded-none ring-0"
+      />
+
+      <div className="p-6 sm:p-8">
+      <header className="mb-7 flex items-start gap-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-50 ring-1 ring-purple-100">
+          <Icon className="h-5 w-5 text-purple-600" strokeWidth={2.25} />
         </div>
-        <div>
-          <span className="inline-block rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-purple-700">
+        <div className="min-w-0 flex-1">
+          <span className="badge badge-neutral mb-3 !border-purple-200 !bg-purple-50 !text-purple-700">
             Escenario
           </span>
-          <h2 className="mt-3 text-xl font-bold leading-snug text-gray-900 sm:text-2xl">
+          <h2 className="font-display text-xl font-bold leading-snug tracking-tight text-ink sm:text-2xl">
             {question.text}
           </h2>
         </div>
+      </header>
+
+      <div className="mb-5 border-t border-line pt-5">
+        <p className="text-sm font-medium text-ink-muted">
+          Elegí la opción que más se acerque a vos:
+        </p>
       </div>
 
-      <p className="mb-4 text-sm font-medium text-gray-500">
-        Elegí la opción que más se acerque a vos:
-      </p>
-
-      <div className="flex flex-col gap-3">
-        {question.options.map((option) => {
+      <div className="flex flex-col gap-2.5" role="radiogroup">
+        {question.options.map((option, index) => {
           const isSelected = selectedOptionId === option.id
+          const letter = String.fromCharCode(65 + index)
 
           return (
             <motion.button
               key={option.id}
-              whileHover={{ scale: 1.01 }}
+              type="button"
               whileTap={{ scale: 0.99 }}
               onClick={() => onSelect(option.id)}
-              className={`flex min-h-[56px] items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-misiones-green/30 ${
+              className={`group flex min-h-[3.5rem] items-center gap-3.5 rounded-xl border-[1.5px] px-4 py-3.5 text-left transition-all duration-180 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-misiones-green/25 ${
                 isSelected
-                  ? 'border-misiones-green bg-misiones-green/10 shadow-md'
-                  : 'border-gray-200 bg-gray-50 hover:border-misiones-green/40 hover:bg-white'
+                  ? 'border-misiones-green bg-misiones-green-soft shadow-sm'
+                  : 'border-line bg-surface-muted hover:border-misiones-green/30 hover:bg-white'
               }`}
               aria-pressed={isSelected}
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-display text-sm font-extrabold transition-colors ${
                   isSelected
-                    ? 'bg-misiones-green text-white'
-                    : 'bg-white text-misiones-red ring-1 ring-gray-200'
+                    ? 'bg-misiones-green text-white shadow-sm'
+                    : 'bg-white text-misiones-red ring-1 ring-line group-hover:ring-misiones-green/20'
                 }`}
               >
-                {option.id.slice(-1).toUpperCase()}
+                {letter}
               </span>
               <span
-                className={`text-sm font-semibold sm:text-base ${
-                  isSelected ? 'text-misiones-green' : 'text-gray-800'
+                className={`text-sm font-semibold leading-snug sm:text-[0.9375rem] ${
+                  isSelected ? 'text-misiones-green' : 'text-ink-secondary'
                 }`}
               >
                 {option.text}
@@ -91,14 +97,18 @@ export function SituationalCard({
       </div>
 
       {selectedOptionId && (
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-center text-sm font-medium text-misiones-green"
+          className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-misiones-green"
         >
-          ✓ Opción seleccionada
-        </motion.p>
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-misiones-green-soft">
+            <Check className="h-3 w-3" />
+          </span>
+          Opción seleccionada
+        </motion.div>
       )}
-    </motion.div>
+      </div>
+    </motion.article>
   )
 }

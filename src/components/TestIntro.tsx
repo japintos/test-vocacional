@@ -1,128 +1,144 @@
 import { motion } from 'framer-motion'
-import { GraduationCap, ArrowRight } from 'lucide-react'
+import {
+  ArrowRight,
+  Clock,
+  Layers,
+  Sparkles,
+  Target,
+} from 'lucide-react'
+import { preloadTestImages } from '../data/images'
+import { SectionImage } from './SectionImage'
 
 interface TestIntroProps {
   onStart: () => void
 }
 
+const features = [
+  { icon: Layers, label: '39 preguntas', sub: 'Likert + escenarios' },
+  { icon: Target, label: 'Modelo RIASEC', sub: '6 dimensiones Holland' },
+  { icon: Clock, label: '~12 minutos', sub: 'Resultados al instante' },
+]
+
 export function TestIntro({ onStart }: TestIntroProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -24 }}
-      transition={{ duration: 0.5 }}
-      className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center px-4 py-12"
+    <motion.section
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.45 }}
+      className="relative px-4 py-14 sm:px-0 sm:py-20 lg:py-24"
     >
-      <div className="w-full max-w-2xl text-center">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        {/* Copy column */}
+        <div className="order-2 lg:order-1">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            <span className="badge badge-green mb-5">
+              <Sparkles className="h-3 w-3" />
+              Misiones · Orientación vocacional
+            </span>
+
+            <h1 className="section-title mb-5">
+              Descubre tu{' '}
+              <span className="bg-linear-to-r from-misiones-red via-[#e8324a] to-misiones-green bg-clip-text text-transparent">
+                vocación
+              </span>
+            </h1>
+
+            <p className="section-subtitle mb-8">
+              Test interactivo basado en el modelo Holland (RIASEC). Evaluamos tus
+              intereses, habilidades y valores para recomendarte carreras con mayor
+              precisión.
+            </p>
+
+            <div className="mb-10 grid gap-3 sm:grid-cols-3">
+              {features.map(({ icon: Icon, label, sub }, i) => (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 + i * 0.08 }}
+                  className="card flex items-start gap-3 p-4"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-misiones-green-soft">
+                    <Icon className="h-4 w-4 text-misiones-green" />
+                  </div>
+                  <div>
+                    <p className="font-display text-sm font-bold text-ink">{label}</p>
+                    <p className="text-xs text-ink-muted">{sub}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.button
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+          onClick={() => {
+            preloadTestImages()
+            onStart()
+          }}
+          className="btn btn-primary w-full sm:w-auto sm:min-w-[240px] !min-h-[3.5rem] !text-base"
+        >
+              Comenzar Test
+              <ArrowRight className="h-5 w-5" />
+            </motion.button>
+
+            <p className="mt-5 text-xs leading-relaxed text-ink-faint">
+              Gratuito · Sin registro · Orientación, no diagnóstico definitivo
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Visual column */}
         <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-          className="mx-auto mb-8 flex h-48 w-48 items-center justify-center rounded-full bg-linear-to-br from-misiones-red/10 via-white to-misiones-green/10 shadow-lg sm:h-56 sm:w-56"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.15, type: 'spring', stiffness: 120 }}
+          className="order-1 lg:order-2"
         >
-          <StudentIllustration />
+          <div className="relative mx-auto max-w-md lg:max-w-none">
+            <div className="absolute -inset-4 rounded-[2rem] bg-linear-to-br from-misiones-red/10 via-transparent to-misiones-green/10 blur-2xl" />
+            <div className="card-elevated relative overflow-hidden">
+              <SectionImage
+                imageKey="intro"
+                variant="hero"
+                priority
+                className="rounded-none rounded-t-[1.65rem] ring-0"
+              />
+
+              <div className="relative p-6 sm:p-8">
+              <div className="relative grid grid-cols-3 gap-2 border-t border-line pt-6">
+                {(['R', 'I', 'A'] as const).map((code, i) => (
+                  <div key={code} className="text-center">
+                    <p
+                      className="font-display text-xl font-extrabold"
+                      style={{
+                        color: ['#b45309', '#c8102e', '#7c3aed'][i],
+                      }}
+                    >
+                      {code}
+                    </p>
+                    <p className="text-[10px] font-medium text-ink-faint">
+                      {['Realista', 'Investigador', 'Artístico'][i]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <p className="relative mt-3 text-center text-xs text-ink-muted">
+                + Social · Emprendedor · Convencional
+              </p>
+              </div>
+            </div>
+          </div>
         </motion.div>
-
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="mb-3 inline-block rounded-full bg-misiones-green/10 px-4 py-1.5 text-sm font-semibold text-misiones-green"
-        >
-          Portal Académico de Misiones
-        </motion.span>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-          className="mb-4 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl"
-        >
-          Descubre tu{' '}
-          <span className="bg-linear-to-r from-misiones-red to-misiones-green bg-clip-text text-transparent">
-            vocación
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45 }}
-          className="mx-auto mb-10 max-w-lg text-lg leading-relaxed text-gray-600"
-        >
-          Test basado en el modelo RIASEC (Holland): 39 preguntas sobre intereses,
-          habilidades y valores para orientarte con mayor precisión.
-        </motion.p>
-
-        <motion.button
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={onStart}
-          className="inline-flex min-h-[56px] min-w-[220px] items-center justify-center gap-3 rounded-2xl bg-misiones-red px-8 py-4 text-lg font-bold text-white shadow-lg shadow-misiones-red/30 transition-colors hover:bg-misiones-red-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-misiones-red/40"
-        >
-          Comenzar Test
-          <ArrowRight className="h-5 w-5" />
-        </motion.button>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.65 }}
-          className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500"
-        >
-          <GraduationCap className="h-4 w-4 text-misiones-green" />
-          39 preguntas · ~12 minutos
-        </motion.p>
       </div>
-    </motion.div>
-  )
-}
-
-function StudentIllustration() {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      className="h-36 w-36 sm:h-44 sm:w-44"
-      aria-hidden="true"
-    >
-      <circle cx="100" cy="100" r="90" fill="#f0fdf4" />
-      <ellipse cx="100" cy="175" rx="55" ry="8" fill="#e5e7eb" />
-
-      <g transform="translate(35, 55)">
-        <circle cx="30" cy="25" r="18" fill="#fcd34d" />
-        <rect x="12" y="42" width="36" height="50" rx="8" fill="#c8102e" />
-        <rect x="8" y="55" width="12" height="30" rx="4" fill="#fcd34d" />
-        <rect x="40" y="55" width="12" height="30" rx="4" fill="#fcd34d" />
-        <rect x="18" y="88" width="10" height="28" rx="4" fill="#374151" />
-        <rect x="32" y="88" width="10" height="28" rx="4" fill="#374151" />
-        <rect x="22" y="35" width="16" height="4" rx="2" fill="#374151" opacity="0.3" />
-      </g>
-
-      <g transform="translate(85, 45)">
-        <circle cx="30" cy="25" r="18" fill="#fbbf24" />
-        <rect x="12" y="42" width="36" height="50" rx="8" fill="#00843d" />
-        <rect x="8" y="55" width="12" height="30" rx="4" fill="#fbbf24" />
-        <rect x="40" y="55" width="12" height="30" rx="4" fill="#fbbf24" />
-        <rect x="18" y="88" width="10" height="28" rx="4" fill="#374151" />
-        <rect x="32" y="88" width="10" height="28" rx="4" fill="#374151" />
-        <rect x="20" y="48" width="20" height="16" rx="2" fill="white" opacity="0.9" />
-      </g>
-
-      <g transform="translate(130, 60)">
-        <circle cx="25" cy="20" r="15" fill="#fde68a" />
-        <rect x="10" y="34" width="30" height="42" rx="7" fill="#6366f1" />
-        <rect x="6" y="45" width="10" height="25" rx="3" fill="#fde68a" />
-        <rect x="34" y="45" width="10" height="25" rx="3" fill="#fde68a" />
-        <rect x="14" y="72" width="8" height="22" rx="3" fill="#374151" />
-        <rect x="26" y="72" width="8" height="22" rx="3" fill="#374151" />
-      </g>
-
-      <rect x="60" y="130" width="80" height="6" rx="3" fill="#c8102e" opacity="0.6" />
-      <rect x="70" y="136" width="60" height="4" rx="2" fill="#00843d" opacity="0.6" />
-    </svg>
+    </motion.section>
   )
 }

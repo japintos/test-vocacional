@@ -57,13 +57,35 @@ npm run build
 npm run preview
 ```
 
+## Imágenes por sección
+
+Ilustraciones optimizadas en **WebP** (`src/assets/images/`), con carga diferida por pantalla:
+
+| Archivo WebP | Dónde se muestra |
+|---|---|
+| `hero-intro.webp` | Pantalla de inicio |
+| `category-intereses.webp` | Preguntas de intereses + banner del test |
+| `category-habilidades.webp` | Preguntas de habilidades + banner del test |
+| `category-valores.webp` | Preguntas de valores + banner del test |
+| `category-escenario.webp` | Preguntas situacionales + banner del test |
+| `chart-riasec.webp` | Cabecera del gráfico RIASEC |
+| `profile-analysis.webp` | Cabecera del análisis interpretativo |
+| `results-header.webp` | Cabecera de resultados + carrera #1 |
+
+Para regenerar WebP desde PNG fuente: `npm run optimize:images`
+
 ## Estructura del proyecto
 
 ```
 src/
+├── assets/images/  # Ilustraciones por sección
 ├── components/     # Componentes de la interfaz
 ├── store/          # Estado global (Zustand)
-├── data/           # Preguntas y carreras
+├── data/           # Preguntas, carreras e imágenes
 ├── utils/          # Scoring RIASEC y matching
 └── types/          # Tipos TypeScript
 ```
+
+## Desarrolladores
+
+Desarrollado por **Pintos Julio** y **Burgos Agustín** — [www.webxpert.com.ar](https://www.webxpert.com.ar)
